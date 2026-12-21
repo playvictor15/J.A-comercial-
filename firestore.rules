@@ -1,0 +1,36 @@
+rules_version = '2';
+
+// Regras do banco de dados da loja.
+// - Qualquer pessoa pode VER os produtos visíveis e as configurações (a vitrine precisa disso).
+// - Só o DONO pode criar, editar ou apagar qualquer coisa.
+//
+// Antes de publicar: troque COLE_AQUI_O_UID_DO_DONO pelo "UID" do usuário que você
+// criou em Authentication > Usuários (copie a coluna "UID do usuário").
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner() {
+      return request.auth != null && request.auth.uid == 'COLE_AQUI_O_UID_DO_DONO';
+    }
+
+    // Produtos: o cliente só enxerga os marcados como visíveis; o dono enxerga todos.
+    match /products/{id} {
+      allow read: if resource.data.active == true || isOwner();
+      allow write: if isOwner();
+    }
+
+    // Fotos grandes dos produtos (carregadas ao abrir o produto).
+    match /productImages/{id} {
+      allow read: if true;
+      allow write: if isOwner();
+    }
+
+    // Nome, WhatsApp, cores e textos da loja.
+    match /settings/{id} {
+      allow read: if true;
+      allow write: if isOwner();
+    }
+
+    // Todo o resto fica bloqueado.
+  }
+}

@@ -1,11 +1,10 @@
-
-window.SHOP_CONFIG = {
- apiKey: "AIzaSyCEFeeIPlqLXIitp60wARn2ob8okh6YCzk",
-  authDomain: "ja-comercial-e1770.firebaseapp.com",
-  projectId: "ja-comercial-e1770",
-  storageBucket: "ja-comercial-e1770.firebasestorage.app",
-  messagingSenderId: "216352276227",
-  appId: "1:216352276227:web:ce11ea87dec2ba93097336",
-  measurementId: "G-1H22MKDBF1"
-  }
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyBokJQbUItAXrHjOuh-AuV-H5CmOya5Dzk",
+  authDomain: "ja-comercial-0.firebaseapp.com",
+  projectId: "ja-comercial-0",
+  storageBucket: "ja-comercial-0.firebasestorage.app",
+  messagingSenderId: "819882713559",
+  appId: "1:819882713559:web:56bf985c458f783c4feb92",
+  measurementId: "G-S3H79HEQ8Q"
 };

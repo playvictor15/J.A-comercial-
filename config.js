@@ -1,4 +1,3 @@
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
   apiKey: "AIzaSyBokJQbUItAXrHjOuh-AuV-H5CmOya5Dzk",
   authDomain: "ja-comercial-0.firebaseapp.com",
